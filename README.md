@@ -1,6 +1,6 @@
 # wp-cli-local
 
-A WP-CLI wrapper for [Local by Flywheel](https://localwp.com/) sites on macOS. Works with **Claude Code**, **Codex**, **Cursor**, or any AI coding agent — plus your own terminal.
+A WP-CLI wrapper for [Local by Flywheel](https://localwp.com/) sites on macOS. Run it from your own terminal as `local-wp`, or let an AI coding agent run it for you: the instructions for agents are included.
 
 Auto-detects the target site from your working directory, resolves the correct PHP/MySQL binaries from Local's lightning-services, and forwards commands through WP-CLI. Supports fuzzy site name matching, site status checks, and optional direnv setup.
 
@@ -29,62 +29,39 @@ Unzip the package, open Terminal in the unzipped folder, and run:
 bash install.sh
 ```
 
-The installer checks your requirements, copies the skill to `~/.claude/skills/wp-cli-local`, and links the wrapper as `~/bin/local-wp`. It does not use sudo. If `~/bin` is not on your PATH, it prints the one line to add to your shell config.
+The installer checks your requirements, copies the package to `~/.local/share/wp-cli-local`, and links the wrapper as `~/bin/local-wp`. It does not use sudo. If `~/bin` is not on your PATH, it prints the one line to add to your shell config.
 
-If `~/.claude/skills/wp-cli-local` already exists, the installer keeps that copy. To update, replace the folder with the new package.
+If `~/.local/share/wp-cli-local` already exists, the installer keeps that copy. To update, replace the folder with the new package.
 
 ### Option B — Git clone
 
 ```bash
-git clone https://github.com/dwindiramadhana/wp-cli-local.git ~/.claude/skills/wp-cli-local
-chmod +x ~/.claude/skills/wp-cli-local/scripts/wp
-mkdir -p ~/bin && ln -sfn ~/.claude/skills/wp-cli-local/scripts/wp ~/bin/local-wp
+git clone https://github.com/dwindiramadhana/wp-cli-local.git ~/.local/share/wp-cli-local
+chmod +x ~/.local/share/wp-cli-local/scripts/wp
+mkdir -p ~/bin && ln -sfn ~/.local/share/wp-cli-local/scripts/wp ~/bin/local-wp
 ```
 
-### Make `local-wp` available everywhere (optional)
+## Usage
 
-Once the symlink exists, any tool can run `local-wp plugin list` like a normal CLI command.
-
-### Add AGENTS.md to your project (optional)
-
-Copy the included `AGENTS.md` into your project root so any AI coding agent (Codex, Cursor, etc.) knows to use the wrapper:
+### Your terminal
 
 ```bash
-cp ~/.claude/skills/wp-cli-local/AGENTS.md /path/to/your/project/AGENTS.md
-```
-
-## Usage with different tools
-
-### Claude Code
-
-No extra setup needed. Claude Code auto-discovers skills from `~/.claude/skills/`. Just ask naturally:
-
-```
-"list plugins on my site"
-"flush the cache"
-"run wp db query to find all draft posts"
-```
-
-### Codex / Cursor / other AI agents
-
-The included `AGENTS.md` tells the agent to use the wrapper. Drop it in your project root. If you symlinked `local-wp` into PATH, the agent can also call it directly:
-
-```
 local-wp plugin list
 local-wp -s my-site cache flush
+
+# or, without the symlink
+bash ~/.local/share/wp-cli-local/scripts/wp plugin list
 ```
 
-### Your own terminal
+### AI coding agents
+
+The included `AGENTS.md` tells an agent to use the wrapper instead of bare `wp` commands. Copy it into the root of your project:
 
 ```bash
-local-wp plugin list          # if symlinked
-# or
-bash ~/.claude/skills/wp-cli-local/scripts/wp plugin list
+cp ~/.local/share/wp-cli-local/AGENTS.md /path/to/your/project/AGENTS.md
 ```
 
-## Usage in Claude Code
-
-Once installed, just ask Claude naturally:
+An agent that can run commands from your PATH can also call `local-wp` directly, so you can ask in plain words:
 
 ```
 "list plugins on my site"
@@ -93,7 +70,7 @@ Once installed, just ask Claude naturally:
 "what's the siteurl option?"
 ```
 
-Claude will use the wrapper script automatically. No manual invocation needed.
+If your agent looks for skill folders (`SKILL.md`), you can symlink this package into its skills directory instead of copying `AGENTS.md`.
 
 ## direnv setup (optional)
 
@@ -101,7 +78,7 @@ If you want bare `wp` commands in your terminal without the wrapper:
 
 ```bash
 # Generate .envrc files for all Local sites
-bash ~/.claude/skills/wp-cli-local/scripts/setup-direnv
+bash ~/.local/share/wp-cli-local/scripts/setup-direnv
 
 # Then cd into a site directory and allow direnv
 cd ~/Local\ Sites/my-site
@@ -116,7 +93,7 @@ Requires [direnv](https://direnv.net/) (`brew install direnv`).
 ## Wrapper script usage
 
 ```bash
-WP="bash ~/.claude/skills/wp-cli-local/scripts/wp"
+WP="bash ~/.local/share/wp-cli-local/scripts/wp"
 
 # Auto-detect (run from inside a Local site directory)
 $WP plugin list

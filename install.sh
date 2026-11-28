@@ -6,13 +6,13 @@
 #
 # What it does (no sudo, nothing outside your home folder):
 #   1. Checks macOS, python3, WP-CLI, and Local by Flywheel
-#   2. Copies this package to ~/.claude/skills/wp-cli-local
+#   2. Copies this package to ~/.local/share/wp-cli-local
 #   3. Links the wrapper as ~/bin/local-wp
 #   4. Runs `local-wp --list` as a smoke test
 
 set -euo pipefail
 
-INSTALL_DIR="$HOME/.claude/skills/wp-cli-local"
+INSTALL_DIR="$HOME/.local/share/wp-cli-local"
 BIN_DIR="$HOME/bin"
 LINK_PATH="$BIN_DIR/local-wp"
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

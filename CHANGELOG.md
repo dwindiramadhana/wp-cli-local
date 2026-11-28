@@ -14,8 +14,11 @@
 
 ### Added
 - `tests/test.sh`: 21 checks against a fake Local layout (quoted names, glob characters, version anchoring, missing folders, direnv generation).
-- `install.sh`: checks macOS, python3, WP-CLI, and Local; installs to `~/.claude/skills/wp-cli-local`; links `~/bin/local-wp`. Does not overwrite an existing install.
+- `install.sh`: checks macOS, python3, WP-CLI, and Local; installs to `~/.local/share/wp-cli-local`; links `~/bin/local-wp`. Does not overwrite an existing install.
 - `CHANGELOG.md`.
+
+### Changed
+- The package is tool-neutral. It installs to `~/.local/share/wp-cli-local`, and the documentation no longer assumes a particular AI coding agent: `AGENTS.md` is the same for all of them.
 
 ## 1.0.0
 

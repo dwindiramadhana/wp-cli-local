@@ -1,40 +1,46 @@
 ## WP-CLI for Local by Flywheel
 
-When running WP-CLI commands against a Local by Flywheel site, always use the wrapper script — never run bare `wp` commands.
+When running WP-CLI commands against a Local by Flywheel site, **always use the `local-wp` wrapper** — never run bare `wp` commands. The wrapper resolves the correct PHP/MySQL binaries from Local's lightning-services and auto-detects the target site from the current working directory.
+
+### How to invoke
 
 ```bash
-bash ~/.claude/skills/wp-cli-local/scripts/wp <wp-cli-command...>
+# Preferred: the local-wp command (on PATH)
+local-wp <wp-cli-command...>
+
+# Fallback: the wrapper script itself
+bash ~/.local/share/wp-cli-local/scripts/wp <wp-cli-command...>
 ```
 
-### How it works
+### Targeting a site
 
-- The wrapper auto-detects the site from the current working directory by matching against Local's `sites.json`.
-- If auto-detection fails, use `-s <name>` or `--site=<name>` to target a site. Supports fuzzy/partial matching.
-- Use `--list` to show all sites with running/halted status.
-- The target site **must be running** in Local.
+- The wrapper auto-detects the site from the CWD. Run it from inside the site directory (for example `~/Local Sites/<site>/app/public`).
+- If auto-detection fails, use `-s <name>` or `--site=<name>`. It is a case-insensitive substring match (`-s my` matches `my-site`, `myapp`, `amy-site`).
+- Use `--list` to show all sites with their running/halted status.
+- The target site **must be running** in Local. Its site-specific `php.ini` only exists while it runs.
 
 ### Examples
 
 ```bash
-WP="bash ~/.claude/skills/wp-cli-local/scripts/wp"
-
-$WP plugin list
-$WP -s my-site plugin list
-$WP cache flush
-$WP option get siteurl
-$WP db query "SELECT * FROM wp_options LIMIT 5;"
-$WP --list
+local-wp plugin list
+local-wp -s my-site plugin list
+local-wp cache flush
+local-wp option get siteurl
+local-wp db query "SELECT * FROM wp_options LIMIT 5;"
+local-wp --list
 ```
 
 ### Requirements
 
 - macOS (Apple Silicon or Intel)
-- Local by Flywheel installed with sites in `~/Library/Application Support/Local/sites.json`
+- Local by Flywheel installed, with sites listed in `~/Library/Application Support/Local/sites.json`
 - WP-CLI installed (`brew install wp-cli`)
 - Python 3
 
-If the wrapper script is not found at `~/.claude/skills/wp-cli-local/scripts/wp`, check if it's symlinked elsewhere (e.g. `local-wp` in PATH) or install it:
+If `local-wp` is not found, install the package (see `README.md`) or put the wrapper on your PATH:
 
 ```bash
-git clone https://github.com/dwindiramadhana/wp-cli-local.git ~/.claude/skills/wp-cli-local
+mkdir -p ~/bin
+ln -sfn ~/.local/share/wp-cli-local/scripts/wp ~/bin/local-wp
+export PATH="$HOME/bin:$PATH"
 ```
